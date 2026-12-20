@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FileSys Simulator – An educational Operating Systems simulator for Single-Level and Two-Level Directory file organization techniques.">
+  <title>FileSys Simulator – File Organization Techniques</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Primary Sidebar Navigation -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard" aria-label="FileSys Simulator Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+              <path d="M12 10v6"></path>
+              <path d="M9 13h6"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">FileSys Simulator</span>
+            <span class="brand-subtitle">OS File Organization</span>
+          </span>
+        </a>
+        <button id="sidebar-close" class="icon-btn sidebar-close-btn" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Simulator Sections">
+        <div class="nav-group">
+          <span class="nav-group-label">Overview</span>
+          <ul class="nav-list">
+            <li>
+              <a href="#dashboard" class="nav-link" data-nav="dashboard">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                  <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                </svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Directory Simulators</span>
+          <ul class="nav-list">
+            <li>
+              <a href="#single-level" class="nav-link" data-nav="single-level">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+                </svg>
+                <span>Single-Level Directory</span>
+              </a>
+            </li>
+            <li>
+              <a href="#two-level" class="nav-link" data-nav="two-level">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="8" height="5" x="3" y="3" rx="1"></rect>
+                  <path d="M7 8v10a2 2 0 0 0 2 2h3"></path>
+                  <path d="M7 13h5"></path>
+                  <rect width="8" height="5" x="13" y="10" rx="1"></rect>
+                  <rect width="8" height="5" x="13" y="17" rx="1"></rect>
+                </svg>
+                <span>Two-Level Directory</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Analysis &amp; Inspection</span>
+          <ul class="nav-list">
+            <li>
+              <a href="#visualization" class="nav-link" data-nav="visualization">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="6" cy="19" r="2"></circle>
+                  <circle cx="18" cy="19" r="2"></circle>
+                  <path d="M12 7v5"></path>
+                  <path d="M12 12H6v5"></path>
+                  <path d="M12 12h6v5"></path>
+                </svg>
+                <span>Directory Visualization</span>
+              </a>
+            </li>
+            <li>
+              <a href="#activity-log" class="nav-link" data-nav="activity-log">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                  <path d="M8 13h8"></path>
+                  <path d="M8 17h8"></path>
+                  <path d="M8 9h2"></path>
+                </svg>
+                <span>Activity Log</span>
+              </a>
+            </li>
+            <li>
+              <a href="#comparison" class="nav-link" data-nav="comparison">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v18"></path>
+                  <rect width="7" height="12" x="2" y="6" rx="1"></rect>
+                  <rect width="7" height="12" x="15" y="6" rx="1"></rect>
+                </svg>
+                <span>Comparison</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Documentation</span>
+          <ul class="nav-list">
+            <li>
+              <a href="#about" class="nav-link" data-nav="about">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+                <span>About Project</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-badge-card">
+          <span class="badge-label">VTU 3rd Sem OS Mini-Project</span>
+          <span class="badge-meta">In-Memory Educational Simulation</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Application Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn menu-toggle-btn" type="button" aria-label="Open navigation menu" aria-controls="app-sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Overview of simulated OS file organization techniques and workspace modules</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Session Memory Active</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="main-content" class="content-area">
+        <!-- 1. Dashboard Section -->
+        <section id="section-dashboard" class="section-view is-active" data-section="dashboard" aria-labelledby="dashboard-heading">
+          <!-- Welcome Section -->
+          <div class="hero-card card">
+            <div class="hero-content">
+              <span class="eyebrow-tag">3rd Semester VTU Operating Systems Mini-Project</span>
+              <h2 id="dashboard-heading" class="hero-title">File Organization Simulator</h2>
+              <p class="hero-description">
+                An interactive simulation of Single-Level and Two-Level Directory structures in Operating Systems.
+              </p>
+              <p class="hero-problem-note">
+                Based on the OS lab problem statement:
+                <em>"Develop a C program to simulate file organization techniques: Single-Level Directory and Two-Level Directory."</em>
+              </p>
+              <div class="hero-actions">
+                <button id="load-demo-btn" type="button" class="btn btn-secondary">Load Demo Data</button>
+                <button id="reset-sim-btn" type="button" class="btn btn-danger" disabled>Reset Simulation</button>
+              </div>
+            </div>
+            <div class="hero-meta-panel">
+              <span class="hero-meta-label">Simulation Environment</span>
+              <span class="hero-meta-value">Client-Side In-Memory Model</span>
+              <span class="hero-meta-note">Session-only &bull; Refreshing resets all data</span>
+            </div>
+          </div>
+
+          <div id="dashboard-feedback" class="dashboard-feedback" aria-live="polite" hidden></div>
+
+          <!-- Confirmation Dialog for Reset Simulation -->
+          <div id="reset-sim-dialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-sim-dialog-title" hidden>
+            <div class="card modal-card">
+              <div class="modal-header">
+                <h3 id="reset-sim-dialog-title" class="modal-title">Reset Simulation?</h3>
+              </div>
+              <p id="reset-sim-dialog-message" class="modal-message">
+                Are you sure you want to reset the entire simulation? This will clear all Single-Level files, Two-Level user directories, and Activity Log entries.
+              </p>
+              <div class="modal-actions">
+                <button id="cancel-reset-sim-btn" type="button" class="btn btn-ghost">Cancel</button>
+                <button id="confirm-reset-sim-btn" type="button" class="btn btn-danger">Yes, Reset Simulation</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Workspace Statistics Cards -->
+          <div class="metrics-grid" aria-label="Live Directory Statistics">
+            <article class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Total Users</span>
+                <span class="metric-icon icon-navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value" data-bind="total-users">0</p>
+              <p class="metric-meta">User directories (UFD) in MFD</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Total Files</span>
+                <span class="metric-icon icon-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value" data-bind="total-files">0</p>
+              <p class="metric-meta">Combined files across simulators</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Single-Level Files</span>
+                <span class="metric-icon icon-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value" data-bind="single-file-count">0</p>
+              <p class="metric-meta">Stored in <code data-bind="single-dir-name">root</code> directory</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Two-Level Files</span>
+                <span class="metric-icon icon-slate" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="8" height="5" x="3" y="3" rx="1"></rect>
+                    <path d="M7 8v10a2 2 0 0 0 2 2h3"></path>
+                    <path d="M7 13h5"></path>
+                    <rect width="8" height="5" x="13" y="10" rx="1"></rect>
+                    <rect width="8" height="5" x="13" y="17" rx="1"></rect>
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value" data-bind="two-file-count">0</p>
+              <p class="metric-meta">Isolated across user namespaces</p>
+            </article>
+          </div>
+
+          <!-- Quick Access Cards -->
+          <div class="section-block">
+            <div class="block-header">
+              <h3 class="block-title">Quick Access</h3>
+              <p class="block-subtitle">Launch either directory organization simulator directly</p>
+            </div>
+
+            <div class="quick-access-grid">
+              <article class="card quick-card quick-card-single">
+                <div class="quick-card-header">
+                  <span class="quick-card-icon icon-indigo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+                    </svg>
+                  </span>
+                  <span class="module-badge badge-stage">Technique 01</span>
+                </div>
+                <div class="quick-card-body">
+                  <h4 class="quick-card-title">Single-Level Directory</h4>
+                  <p class="quick-card-desc">
+                    Manage files inside one common directory. Demonstrates flat root storage, global filename uniqueness checks, and linear file lookup.
+                  </p>
+                  <div class="quick-card-stats">
+                    <span class="code-chip">Root: <span data-bind="single-dir-name">root</span>/</span>
+                    <span class="code-chip">Files: <span data-bind="single-file-count">0</span></span>
+                  </div>
+                </div>
+                <div class="quick-card-footer">
+                  <button type="button" class="btn btn-primary quick-access-btn" data-nav="single-level">
+                    <span>Open Single-Level Simulator</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="card quick-card quick-card-two">
+                <div class="quick-card-header">
+                  <span class="quick-card-icon icon-navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="8" height="5" x="3" y="3" rx="1"></rect>
+                      <path d="M7 8v10a2 2 0 0 0 2 2h3"></path>
+                      <path d="M7 13h5"></path>
+                      <rect width="8" height="5" x="13" y="10" rx="1"></rect>
+                      <rect width="8" height="5" x="13" y="17" rx="1"></rect>
+                    </svg>
+                  </span>
+                  <span class="module-badge badge-stage">Technique 02</span>
+                </div>
+                <div class="quick-card-body">
+                  <h4 class="quick-card-title">Two-Level Directory</h4>
+                  <p class="quick-card-desc">
+                    Manage files through multiple user directories. Separates a Master File Directory (MFD) from per-user directories (UFD) to eliminate naming collisions.
+                  </p>
+                  <div class="quick-card-stats">
+                    <span class="code-chip">Users: <span data-bind="total-users">0</span></span>
+                    <span class="code-chip">Files: <span data-bind="two-file-count">0</span></span>
+                  </div>
+                </div>
+                <div class="quick-card-footer">
+                  <button type="button" class="btn btn-primary quick-access-btn" data-nav="two-level">
+                    <span>Open Two-Level Simulator</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Learning Overview Section -->
+          <div class="section-block">
+            <div class="block-header">
+              <h3 class="block-title">Learning Overview</h3>
+              <p class="block-subtitle">Core Operating Systems concepts behind directory organization</p>
+            </div>
+
+            <div class="learning-grid">
+              <article class="card learning-card">
+                <div class="learning-card-header">
+                  <span class="learning-step">01</span>
+                  <h4 class="learning-title">What is a directory?</h4>
+                </div>
+                <p class="learning-text">
+                  A directory is a system-maintained table (symbol table) that translates human-readable filenames into their internal file entries and metadata, allowing users and OS routines to locate files efficiently.
+                </p>
+              </article>
+
+              <article class="card learning-card">
+                <div class="learning-card-header">
+                  <span class="learning-step">02</span>
+                  <h4 class="learning-title">What is file organization?</h4>
+                </div>
+                <p class="learning-text">
+                  File organization is the logical structure used by an Operating System to name, group, index, and manage stored files so creation, search, listing, and deletion follow predictable rules.
+                </p>
+              </article>
+
+              <article class="card learning-card">
+                <div class="learning-card-header">
+                  <span class="learning-step">03</span>
+                  <h4 class="learning-title">Why are different directory structures required?</h4>
+                </div>
+                <p class="learning-text">
+                  As the number of files and users increases, a single shared directory causes naming collisions and slow searches. Hierarchical models like Two-Level Directories isolate user namespaces and simplify organization.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Single-Level Directory Simulator Section -->
+        <section id="section-single-level" class="section-view" data-section="single-level" aria-labelledby="single-level-heading" hidden>
+          <div class="section-intro card">
+            <div>
+              <span class="eyebrow-tag">File Organization Technique 01</span>
+              <h2 id="single-level-heading" class="section-title">Single-Level Directory Simulator</h2>
+              <p class="section-desc">
+                In a single-level directory system, all files are stored inside one root directory. Every filename must be globally unique across the entire system.
+              </p>
+            </div>
+            <span class="foundation-pill">MAX = 20 Files</span>
+          </div>
+
+          <div class="simulator-layout">
+            <div class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Directory Operations</h3>
+                <span class="code-chip">single[MAX]</span>
+              </div>
+              <div id="single-level-controls" class="panel-body">
+                <!-- Populated by js/singleLevel.js -->
+              </div>
+            </div>
+
+            <div class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Root Directory Contents</h3>
+                <span class="code-chip">singleCount: <span data-bind="single-file-count">0</span> / 20</span>
+              </div>
+              <div id="single-level-view" class="panel-body">
+                <!-- Populated by js/singleLevel.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Two-Level Directory Simulator Section -->
+        <section id="section-two-level" class="section-view" data-section="two-level" aria-labelledby="two-level-heading" hidden>
+          <div class="section-intro card">
+            <div>
+              <span class="eyebrow-tag">File Organization Technique 02</span>
+              <h2 id="two-level-heading" class="section-title">Two-Level Directory Simulator</h2>
+              <p class="section-desc">
+                A Master File Directory (MFD) indexes individual User File Directories (UFD). Separate users can maintain identically named files without conflict.
+              </p>
+            </div>
+            <span class="foundation-pill">MAX = 20 Users &bull; 20 Files/User</span>
+          </div>
+
+          <div class="simulator-layout">
+            <div class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">MFD &amp; UFD Operations</h3>
+                <span class="code-chip">users[MAX]</span>
+              </div>
+              <div id="two-level-controls" class="panel-body">
+                <!-- Populated by js/twoLevel.js -->
+              </div>
+            </div>
+
+            <div class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Master &amp; User Directories</h3>
+                <span class="code-chip">userCount: <span data-bind="two-user-count">0</span> / 20</span>
+              </div>
+              <div id="two-level-view" class="panel-body">
+                <!-- Populated by js/twoLevel.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Directory Structure Visualization Section -->
+        <section id="section-visualization" class="section-view" data-section="visualization" aria-labelledby="visualization-heading" hidden>
+          <div class="section-intro card">
+            <div>
+              <span class="eyebrow-tag">Structural Blueprint</span>
+              <h2 id="visualization-heading" class="section-title">Directory Structure Visualization</h2>
+              <p class="section-desc">
+                Visual mapping of the Single-Level flat directory and Two-Level Master/User hierarchy synchronized with session memory.
+              </p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Visualization View Mode">
+              <button type="button" class="segmented-btn is-active" data-viz-mode="split" role="tab" aria-selected="true">Both Views</button>
+              <button type="button" class="segmented-btn" data-viz-mode="single" role="tab" aria-selected="false">Single-Level</button>
+              <button type="button" class="segmented-btn" data-viz-mode="two" role="tab" aria-selected="false">Two-Level</button>
+            </div>
+          </div>
+
+          <div id="viz-inspector" class="card viz-inspector" aria-live="polite">
+            <!-- Populated by js/visualization.js -->
+          </div>
+
+          <div id="visualization-canvas" class="viz-canvas">
+            <!-- Rendered by js/visualization.js -->
+          </div>
+        </section>
+
+        <!-- 5. Activity Log Section -->
+        <section id="section-activity-log" class="section-view" data-section="activity-log" aria-labelledby="activity-log-heading" hidden>
+          <div class="section-intro card">
+            <div>
+              <span class="eyebrow-tag">Session Audit Trail</span>
+              <h2 id="activity-log-heading" class="section-title">Activity Log</h2>
+              <p class="section-desc">
+                Record of all successful and failed operations executed in Single-Level and Two-Level Directory simulators (newest first).
+              </p>
+            </div>
+            <div class="log-header-actions">
+              <span class="code-chip">Total Events: <span data-bind="log-count">0</span></span>
+              <button id="clear-log-btn" type="button" class="btn btn-danger btn-sm" disabled>Clear Activity Log</button>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">Operation History (Newest First)</h3>
+              <div id="activity-log-summary" class="log-summary-pills">
+                <!-- Updated dynamically by js/activityLog.js -->
+              </div>
+            </div>
+            <div id="activity-log-container" class="panel-body">
+              <!-- Rendered by js/activityLog.js -->
+            </div>
+          </div>
+
+          <!-- Confirmation Dialog for Clearing Activity Log -->
+          <div id="clear-log-dialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clear-log-dialog-title" hidden>
+            <div class="card modal-card">
+              <div class="modal-header">
+                <h3 id="clear-log-dialog-title" class="modal-title">Clear Activity Log?</h3>
+              </div>
+              <p id="clear-log-dialog-message" class="modal-message">
+                Are you sure you want to remove all recorded activity entries from this session? This action cannot be undone.
+              </p>
+              <div class="modal-actions">
+                <button id="cancel-clear-log-btn" type="button" class="btn btn-ghost">Cancel</button>
+                <button id="confirm-clear-log-btn" type="button" class="btn btn-danger">Yes, Clear Log</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Comparison of Directory Structures Section -->
+        <section id="section-comparison" class="section-view" data-section="comparison" aria-labelledby="comparison-heading" hidden>
+          <div class="section-intro card">
+            <div>
+              <span class="eyebrow-tag">Operating Systems Analysis</span>
+              <h2 id="comparison-heading" class="section-title">Comparison of Directory Structures</h2>
+              <p class="section-desc">
+                Side-by-side comparison of Single-Level and Two-Level Directory structures, their behavior, and trade-offs.
+              </p>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">Directory Structure Comparison Table</h3>
+              <span class="code-chip">Single-Level vs Two-Level</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">Single-Level</th>
+                    <th scope="col">Two-Level</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Filename uniqueness</strong></td>
+                    <td>Entire directory</td>
+                    <td>Within each user directory</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Directory structure</strong></td>
+                    <td>One directory</td>
+                    <td>MFD and multiple UFDs</td>
+                  </tr>
+                  <tr>
+                    <td><strong>User separation</strong></td>
+                    <td>Not available</td>
+                    <td>Available</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Same filename for different users</strong></td>
+                    <td>Not allowed</td>
+                    <td>Allowed</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Complexity</strong></td>
+                    <td>Simple</td>
+                    <td>More structured</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Search scope</strong></td>
+                    <td>Scans all files in the common directory</td>
+                    <td>Finds user in MFD first, then scans that user's UFD</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Path format</strong></td>
+                    <td><code>filename</code> (e.g., <code>abc.txt</code>)</td>
+                    <td><code>username/filename</code> (e.g., <code>User1/abc.txt</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="comparison-cards-grid">
+            <article class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Single-Level Directory</h3>
+                <span class="module-badge badge-neutral">Advantages &amp; Disadvantages</span>
+              </div>
+              <div class="panel-body pros-cons-stack">
+                <div class="pros-cons-group">
+                  <h4 class="pros-heading">Advantages</h4>
+                  <ul class="bullet-list">
+                    <li>Simple structure and straightforward implementation with minimal memory overhead.</li>
+                    <li>Fast to manage and locate files when the total number of files is small.</li>
+                    <li>No multi-tier path resolution is required to access stored files.</li>
+                  </ul>
+                </div>
+                <div class="pros-cons-group">
+                  <h4 class="cons-heading">Disadvantages</h4>
+                  <ul class="bullet-list bullet-list-danger">
+                    <li>Every filename must be unique across the entire system, causing naming collisions.</li>
+                    <li>Not suitable for multiple users since user separation is absent.</li>
+                    <li>Hard to organize or group files as the number of stored files grows.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Two-Level Directory</h3>
+                <span class="module-badge badge-stage">Advantages &amp; Disadvantages</span>
+              </div>
+              <div class="panel-body pros-cons-stack">
+                <div class="pros-cons-group">
+                  <h4 class="pros-heading">Advantages</h4>
+                  <ul class="bullet-list">
+                    <li>Separates each user into an independent User File Directory (UFD) indexed by MFD.</li>
+                    <li>Allows different users to store files with identical filenames without conflict.</li>
+                    <li>Narrows search and deletion operations strictly to the target user's directory.</li>
+                  </ul>
+                </div>
+                <div class="pros-cons-group">
+                  <h4 class="cons-heading">Disadvantages</h4>
+                  <ul class="bullet-list bullet-list-danger">
+                    <li>Users cannot create further nested subdirectories inside their own UFD.</li>
+                    <li>Requires slightly more structured management (MFD lookup followed by UFD lookup).</li>
+                    <li>Sharing files between different users requires explicit cross-user path naming.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. About the Project Section -->
+        <section id="section-about" class="section-view" data-section="about" aria-labelledby="about-heading" hidden>
+          <div class="section-intro card">
+            <div>
+              <span class="eyebrow-tag">VTU 3rd Semester Operating Systems Mini-Project</span>
+              <h2 id="about-heading" class="section-title">Implementation of File Organization Techniques using Single-Level and Two-Level Directories</h2>
+              <p class="section-desc">
+                <strong>Project Aim:</strong> To simulate and demonstrate Single-Level and Two-Level Directory file organization techniques using an interactive web application.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <article class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Project Specifications</h3>
+                <span class="code-chip">VTU CSE</span>
+              </div>
+              <div class="panel-body">
+                <dl class="info-list">
+                  <div class="info-row">
+                    <dt>Project Title</dt>
+                    <dd>Implementation of File Organization Techniques using Single-Level and Two-Level Directories.</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Subject</dt>
+                    <dd>Operating Systems.</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Academic Level</dt>
+                    <dd>3rd Semester – Computer Science and Engineering.</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Project Type</dt>
+                    <dd>OS Concept Simulation.</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Programming Language</dt>
+                    <dd>C.</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Frontend Technologies</dt>
+                    <dd>HTML, CSS and JavaScript.</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Institution &amp; Team Details</h3>
+                <span class="module-badge badge-neutral">Editable Placeholders</span>
+              </div>
+              <div class="panel-body">
+                <dl class="info-list">
+                  <div class="info-row">
+                    <dt>College Name</dt>
+                    <dd><span class="editable-placeholder">[Enter College Name]</span></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Faculty Guide</dt>
+                    <dd><span class="editable-placeholder">[Enter Faculty Guide Name]</span></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Team Member(s)</dt>
+                    <dd><span class="editable-placeholder">[Enter Team Member Name(s)]</span></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>USN(s)</dt>
+                    <dd><span class="editable-placeholder">[Enter Student USN(s)]</span></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Academic Batch / Year</dt>
+                    <dd><span class="editable-placeholder">[Enter Academic Year]</span></dd>
+                  </div>
+                </dl>
+                <p class="form-hint placeholder-note">
+                  Replace the bracketed placeholders directly in <code>index.html</code> with your institution, guide, and team details before final submission.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="about-grid">
+            <article class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Project Aim &amp; Objectives</h3>
+              </div>
+              <div class="panel-body about-stack">
+                <div class="about-block">
+                  <h4 class="about-subheading">Project Aim</h4>
+                  <p class="about-copy">
+                    To simulate and demonstrate Single-Level and Two-Level Directory file organization techniques using an interactive web application.
+                  </p>
+                </div>
+                <div class="about-block">
+                  <h4 class="about-subheading">Objectives</h4>
+                  <ol class="numbered-list">
+                    <li>Understand directory structures in Operating Systems.</li>
+                    <li>Simulate file creation, searching and deletion.</li>
+                    <li>Understand the Master File Directory and User File Directory.</li>
+                    <li>Demonstrate filename uniqueness and user separation.</li>
+                    <li>Compare Single-Level and Two-Level Directory structures.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="card panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Learning Outcomes &amp; Architecture</h3>
+              </div>
+              <div class="panel-body about-stack">
+                <div class="about-block">
+                  <h4 class="about-subheading">Learning Outcomes</h4>
+                  <p class="about-copy">
+                    Understand how Operating Systems organize files, model Single-Level and Two-Level (MFD/UFD) directory structures, and implement core directory operations—creation, duplicate detection, searching, and element-shifting deletion—using structured programming concepts.
+                  </p>
+                </div>
+                <div class="about-block">
+                  <h4 class="about-subheading">Modular Implementation</h4>
+                  <ul class="architecture-list">
+                    <li><code>index.html</code> — Semantic seven-section layout and navigation shell.</li>
+                    <li><code>css/style.css</code> — Responsive navy/indigo theme and component styles.</li>
+                    <li><code>js/main.js</code> — SPA router, mobile drawer, and dashboard stats sync.</li>
+                    <li><code>js/singleLevel.js</code> — <code>struct SingleDirectory</code> simulator (<code>MAX = 20</code>).</li>
+                    <li><code>js/twoLevel.js</code> — <code>struct UserDirectory</code> MFD/UFD simulator (<code>MAX = 20</code>).</li>
+                    <li><code>js/visualization.js</code> — Interactive directory tree diagrams and node inspector.</li>
+                    <li><code>js/activityLog.js</code> — Chronological session audit log and clear confirmation modal.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modular Application Scripts (Presentation separated from logic) -->
+  <script defer src="js/activityLog.js"></script>
+  <script defer src="js/singleLevel.js"></script>
+  <script defer src="js/twoLevel.js"></script>
+  <script defer src="js/visualization.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
